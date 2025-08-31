@@ -46,86 +46,98 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   color: const Color(0xFFF6BD00).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Stack(
-                  children: [
-                    // Background illustration
-                    Positioned(
-                      right: 20,
-                      bottom: 20,
-                      child: Container(
-                        width: 120,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF6BD00).withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                      ),
-                    ),
-                    // Character illustration
-                    const Positioned(
-                      left: 30,
-                      top: 30,
-                      child: Icon(
-                        Icons.person,
-                        size: 80,
-                        color: Color(0xFFF6BD00),
-                      ),
-                    ),
-                    // Lock icon
-                    const Positioned(
-                      right: 40,
-                      top: 40,
-                      child: Icon(
-                        Icons.lock_outline,
-                        size: 40,
-                        color: Color(0xFFF6BD00),
-                      ),
-                    ),
-                    // X mark
-                    Positioned(
-                      right: 30,
-                      top: 20,
-                      child: Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.white,
-                          size: 16,
-                        ),
-                      ),
-                    ),
-                    // Password dots
-                    Positioned(
-                      right: 45,
-                      bottom: 70,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF6BD00),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.circle, size: 6, color: Colors.black),
-                            SizedBox(width: 2),
-                            Icon(Icons.circle, size: 6, color: Colors.black),
-                            SizedBox(width: 2),
-                            Icon(Icons.circle, size: 6, color: Colors.black),
-                            SizedBox(width: 2),
-                            Icon(Icons.circle, size: 6, color: Colors.black),
-                            SizedBox(width: 2),
-                            Icon(Icons.circle, size: 6, color: Colors.black),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.asset(
+                    "assets/images/forget_password_illustration.png",
+                    width: 200,
+                    height: 200,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      // Fallback to original illustration if image doesn't exist
+                      return Stack(
+                        children: [
+                          // Background illustration
+                          Positioned(
+                            right: 20,
+                            bottom: 20,
+                            child: Container(
+                              width: 120,
+                              height: 120,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF6BD00).withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                            ),
+                          ),
+                          // Character illustration
+                          const Positioned(
+                            left: 30,
+                            top: 30,
+                            child: Icon(
+                              Icons.person,
+                              size: 80,
+                              color: Color(0xFFF6BD00),
+                            ),
+                          ),
+                          // Lock icon
+                          const Positioned(
+                            right: 40,
+                            top: 40,
+                            child: Icon(
+                              Icons.lock_outline,
+                              size: 40,
+                              color: Color(0xFFF6BD00),
+                            ),
+                          ),
+                          // X mark
+                          Positioned(
+                            right: 30,
+                            top: 20,
+                            child: Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: const Icon(
+                                Icons.close,
+                                color: Colors.white,
+                                size: 16,
+                              ),
+                            ),
+                          ),
+                          // Password dots
+                          Positioned(
+                            right: 45,
+                            bottom: 70,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF6BD00),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.circle, size: 6, color: Colors.black),
+                                  SizedBox(width: 2),
+                                  Icon(Icons.circle, size: 6, color: Colors.black),
+                                  SizedBox(width: 2),
+                                  Icon(Icons.circle, size: 6, color: Colors.black),
+                                  SizedBox(width: 2),
+                                  Icon(Icons.circle, size: 6, color: Colors.black),
+                                  SizedBox(width: 2),
+                                  Icon(Icons.circle, size: 6, color: Colors.black),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ),
               ),
 
@@ -204,7 +216,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           height: 14,
                           decoration: const BoxDecoration(
                             image: DecorationImage(
-                              image: AssetImage('assets/images/us_flag.png'),
+                              image: AssetImage('assets/images/usa_flag.png'), // Fixed: was us_flag.png
                               fit: BoxFit.cover,
                             ),
                           ),

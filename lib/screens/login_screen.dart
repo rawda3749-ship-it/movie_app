@@ -26,23 +26,6 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 60),
-
-              // Logo
-              // Container(
-              //   width: 120,
-              //   height: 120,
-              //   decoration: BoxDecoration(
-              //     color: const Color(0xFFF6BD00),
-              //     borderRadius: BorderRadius.circular(30),
-              //   ),
-              //   child: const Icon(
-              //     Icons.play_arrow_rounded,
-              //     size: 60,
-              //     color: Colors.black,
-              //   ),
-              // ),
-
-              // const SizedBox(height: 60),
               Image.asset(
                 "assets/images/ic_login.png",
                 width: 121,
@@ -50,6 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 fit: BoxFit.cover,
               ),
               // Email Field
+
               const SizedBox(height: 60),
               Container(
                 decoration: BoxDecoration(
@@ -183,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: const Text(
                       'Create One',
                       style: TextStyle(
-                        color: Color(0xF6BD00),
+                        color: Color(0xFFF6BD00), // Fixed the color value - was missing FF
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -270,7 +254,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
-                       mainAxisAlignment: MainAxisAlignment.end ,
+                      mainAxisAlignment: MainAxisAlignment.end ,
                       children: [
                         Container(
                           width: 20,

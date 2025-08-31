@@ -58,11 +58,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildAvatar(0, '👨‍💼', Colors.blue),
+                  _buildAvatar(0, 'assets/images/avatar1.png', Colors.blue, 60),
                   const SizedBox(width: 16),
-                  _buildAvatar(1, '👨‍🦰', Colors.red),
+                  _buildAvatar(1, 'assets/images/avatar2 (1).png', Colors.red, 80), // أكبر
                   const SizedBox(width: 16),
-                  _buildAvatar(2, '👨‍🏭', Colors.amberAccent),
+                  _buildAvatar(2, 'assets/images/avatar3.png', Colors.amberAccent, 60),
                 ],
               ),
 
@@ -195,19 +195,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                          width: 20,
-                          height: 14,
+                          width: 38.66,
+                          height: 37.89,
                           decoration: const BoxDecoration(
                             image: DecorationImage(
-                              image: AssetImage('assets/images/us_flag.png'),
+                              image: AssetImage('assets/images/usa_flag.png'), // Fixed: was us_flag.png
                               fit: BoxFit.cover,
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Container(
-                          width: 20,
-                          height: 14,
+                          width: 27.29,
+                          height: 26.75,
                           decoration: const BoxDecoration(
                             image: DecorationImage(
                               image: AssetImage('assets/images/egypt_flag.png'),
@@ -227,7 +227,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  Widget _buildAvatar(int index, String emoji, Color color) {
+  Widget _buildAvatar(int index, String imagePath, Color color, double size) {
     bool isSelected = _selectedAvatar == index;
     return GestureDetector(
       onTap: () {
@@ -236,8 +236,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         });
       },
       child: Container(
-        width: 80,
-        height: 80,
+        width: size,
+        height: size,
         decoration: BoxDecoration(
           color: color,
           shape: BoxShape.circle,
@@ -246,10 +246,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
             width: 3,
           ),
         ),
-        child: Center(
-          child: Text(
-            emoji,
-            style: const TextStyle(fontSize: 32),
+        child: ClipOval(
+          child: Image.asset(
+            imagePath,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              // Fallback in case image doesn't exist
+              return Center(
+                child: Icon(
+                  Icons.person,
+                  size: size * 0.6,
+                  color: Colors.white,
+                ),
+              );
+            },
           ),
         ),
       ),
